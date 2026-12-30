@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1714">
+  <title>PROJECT BHARAT · Peepal Gali — Prototype P01</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="fx"></div>
+
+  <div id="hud">
+    <div id="leftCol">
+      <div id="objective" class="card">
+        <div id="objKicker" class="kicker">मिशन · DO PARCHIYAN</div>
+        <div id="objTitle" class="title">—</div>
+        <div id="objDist" class="dist">—</div>
+        <ol id="objList"></ol>
+      </div>
+
+      <div id="health">
+        <div class="hp-label">ARJUN · हेल्थ</div>
+        <div class="hp-bar"><div id="hpFill"></div></div>
+      </div>
+
+      <div id="ammo">
+        <span id="wepIcon" aria-hidden="true">
+          <svg viewBox="0 0 64 36" width="46" height="26">
+            <rect x="4" y="7" width="52" height="7" rx="1.6" fill="currentColor"/>
+            <path d="M14 14h24v5h-8l-3 4v8H15l3-12h-4z" fill="currentColor"/>
+            <path d="M31 19q6 2 5 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="48" y="14" width="8" height="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="ammo-txt">
+          <span class="ammo-label" id="wepLabel">COMPACT PISTOL</span>
+          <span class="ammo-nums"><b id="ammoCount">8</b><span class="ammo-max" id="ammoMax">/ 8</span></span>
+        </div>
+        <span id="wepSlot">1</span>
+        <span id="reloadTag" hidden>RELOADING…</span>
+      </div>
+    </div>
+
+    <div id="crosshair"></div>
+
+    <div id="vehicleHud">
+      <span id="vehSpeed">0 km/h</span>
+      <span id="vehDamage" hidden>
+        <span class="veh-label">क्षति</span>
+        <span class="veh-bar"><span id="vehDamageFill"></span></span>
+      </span>
+    </div>
+
+    <div id="radioChip" hidden>
+      <div id="radioFreq">—</div>
+      <div id="radioName">—</div>
+    </div>
+
+    <div id="topBtns">
+      <span id="fps">— FPS</span>
+      <span id="clock">08:00</span>
+      <span id="money">₹<b id="moneyVal">0</b></span>
+      <button id="btnMap" type="button" aria-label="Open map">MAP</button>
+      <button id="btnPause" type="button" aria-label="Pause menu">❚❚</button>
+      <button id="btnReset" aria-label="Reset position" title="Reset (R)">↺</button>
+    </div>
+
+    <div id="stars" hidden>
+      <span id="star1">★</span><span id="star2">★</span><span id="star3">★</span>
+    </div>
+
+    <div id="prompt" hidden></div>
+    <div id="toast" hidden></div>
+    <canvas id="minimap" width="164" height="164"></canvas>
+    <div id="hint">WASD Move | Mouse Look | RMB Aim | LMB Fire | R Reload | Shift Sprint | Space Jump | E Interact | Esc Pause</div>
+  </div>
+
+  <div id="touch">
+    <div id="stick"><div id="knob"></div></div>
+    <div id="touchBtns">
+      <button id="btnAct" type="button">BAITHO</button>
+      <button id="btnRun" type="button">RUN</button>
+      <button id="btnJump" type="button">JUMP</button>
+      <button id="btnRadio" type="button">RADIO</button>
+      <button id="btnHorn" type="button">HORN</button>
+    </div>
+    <div id="combatBtns">
+      <button id="btnBlock" type="button">BLOCK</button>
+      <button id="btnDodge" type="button">DODGE</button>
+      <button id="btnPunch" type="button">PUNCH</button>
+    </div>
+    <div id="gunBtns">
+      <button id="btnAim" type="button">AIM</button>
+      <button id="btnFire" type="button">FIRE</button>
+      <button id="btnReload" type="button">RELOAD</button>
+      <button id="btnWeapon" type="button">WEAPON</button>
+    </div>
+  </div>
+
+  <div id="dialog" class="card" hidden>
+    <div id="dlgSpeaker"></div>
+    <div id="dlgHi"></div>
+    <div id="dlgEn"></div>
+    <div id="dlgChoices" hidden></div>
+    <div id="dlgNext">tap / E · आगे ▶</div>
+  </div>
+
+  <div id="mapScreen" hidden>
+    <div id="mapSheet">
+      <div id="mapTop">
+        <div id="mapTitle">नयापुर · NAYAPUR</div>
+        <button id="mapClose" type="button" aria-label="Close map">✕</button>
+      </div>
+      <div id="mapCanvasWrap"><canvas id="mapCanvas"></canvas></div>
+      <div id="mapLegend">
+        <span><i class="lg-arrow"></i>Arjun</span>
+        <span><i class="lg-ring"></i>Mission objective</span>
+        <span><i class="lg-pin garage"></i>Garage</span>
+        <span><i class="lg-pin place"></i>Landmark</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="pauseMenu" hidden>
+    <div id="pauseSheet" class="card">
+      <div id="pauseTop">
+        <div id="pauseTitle">रुको · PAUSED</div>
+        <button id="pauseClose" type="button" aria-label="Close pause menu">✕</button>
+      </div>
+      <div id="pauseStatus">—</div>
+      <div id="pauseBtns">
+        <button id="btnResume" type="button">Resume</button>
+        <button id="btnSave" type="button">Save Game</button>
+        <button id="btnLoad" type="button">Load Game</button>
+        <button id="btnSettings" type="button">Settings</button>
+        <button id="btnMissionLog" type="button">Mission Log</button>
+        <button id="btnPhotoMode" type="button">Photo Mode</button>
+        <button id="btnStatistics" type="button">Statistics</button>
+      </div>
+      <div id="pauseSlot">कोई सेव नहीं</div>
+    </div>
+  </div>
+
+  <div id="settingsScreen" hidden>
+    <div id="settingsSheet" class="card">
+      <div id="settingsTop">
+        <div id="settingsTitle">सेटिंग्स · SETTINGS</div>
+        <button id="settingsClose" type="button" aria-label="Close settings">✕</button>
+      </div>
+      <div class="set-row">
+        <label for="setMaster">Master Volume</label>
+        <input id="setMaster" type="range" min="0" max="100" step="5" value="100">
+        <span id="setMasterVal" class="set-val">100%</span>
+      </div>
+      <div class="set-row">
+        <label for="setRadio">Radio Volume</label>
+        <input id="setRadio" type="range" min="0" max="100" step="5" value="100">
+        <span id="setRadioVal" class="set-val">100%</span>
+      </div>
+      <div class="set-row">
+        <label for="setSens">Mouse Sensitivity</label>
+        <input id="setSens" type="range" min="25" max="250" step="5" value="100">
+        <span id="setSensVal" class="set-val">100%</span>
+      </div>
+      <div class="set-row set-toggle">
+        <label>Graphics Quality</label>
+        <div id="setQuality" class="seg">
+          <button type="button" data-q="low">Low</button>
+          <button type="button" data-q="medium">Medium</button>
+          <button type="button" data-q="high">High</button>
+        </div>
+      </div>
+      <div class="set-row set-toggle">
+        <label for="setRain">Reduce Rain</label>
+        <button id="setRain" type="button" role="switch" aria-checked="false" class="pill"><span></span></button>
+      </div>
+      <div class="set-row set-toggle">
+        <label for="setFps">Show FPS</label>
+        <button id="setFps" type="button" role="switch" aria-checked="true" class="pill on"><span></span></button>
+      </div>
+      <button id="btnSettingsBack" type="button">Back</button>
+    </div>
+  </div>
+
+  <div id="missionLogScreen" hidden>
+    <div id="missionLogSheet" class="card">
+      <div id="missionLogTop">
+        <div id="missionLogTitle">मिशन लॉग · MISSION LOG</div>
+        <button id="missionLogClose" type="button" aria-label="Close mission log">✕</button>
+      </div>
+      <div id="missionLogList"></div>
+      <div id="missionLogClue"></div>
+      <button id="btnMissionLogBack" type="button">Back</button>
+    </div>
+  </div>
+
+  <div id="statsScreen" hidden>
+    <div id="statsSheet" class="card">
+      <div id="statsTop">
+        <div id="statsTitle">आँकड़े · STATISTICS</div>
+        <button id="statsClose" type="button" aria-label="Close statistics">✕</button>
+      </div>
+      <div id="statsList"></div>
+      <button id="btnStatsBack" type="button">Back</button>
+    </div>
+  </div>
+
+  <div id="photoBar" hidden>
+    <div id="photoBarTitle">फ़ोटो मोड · PHOTO MODE</div>
+    <div id="photoBarBtns">
+      <button id="phZoomOut" type="button">Zoom Out</button>
+      <button id="phZoomIn" type="button">Zoom In</button>
+      <button id="phRotL" type="button">Rotate Left</button>
+      <button id="phRotR" type="button">Rotate Right</button>
+      <button id="phExit" type="button">Exit</button>
+    </div>
+    <div id="photoBarHint">drag = ghumao</div>
+  </div>
+
+  <div id="overlay">
+    <div class="panel card">
+      <div class="kicker">PROJECT BHARAT · P01</div>
+      <h1>पीपल गली</h1>
+      <p class="sub">Arjun Rathore ki kahani Nayapur ki Peepal Gali se shuru hoti hai. Pehla mission — <b>Do Parchiyan</b>: Meher se baat, garage se parchi, railway yard mein milaan, phir ek faisla.</p>
+
+      <div class="controls">
+        <div class="desktop-only"><b>Move</b> WASD / Arrows · <b>Run</b> Shift · <b>Jump</b> Space · <b>Crouch</b> C · <b>Dodge</b> V<br><b>Camera</b> click to lock mouse, then move mouse = look (drag works too) · <b>Reset</b> Backspace<br><b>Gaadi</b> E = baitho / niklo · W/S = chalao · A/D = steer · Space = handbrake · C = camera<br><b>Fight</b> click / F = punch · Q = block<br><b>Pistol</b> right-click hold = aim · click / F = fire · R or T = reload · 1 / 2 = pistol / revolver · 3 = holster<br><b>Mission</b> E = baat karo / parchi / register · click = आगे · <b>Map</b> M · <b>Pause</b> P / Esc<br><b>Radio</b> B (gaadi mein) = station badlo · <b>Horn</b> H</div>
+        <div class="touch-only"><b>Move</b> left stick · <b>Camera</b> right side drag · <b>Run / Jump</b> buttons<br><b>Gaadi</b> BAITHO / EXIT button · stick = chalao / mudo · BRAKE hold<br><b>Fight</b> PUNCH · BLOCK hold · DODGE<br><b>Pistol</b> AIM hold · FIRE · RELOAD · WEAPON = pistol/revolver<br><b>Mission</b> ACT button · dialogue card par tap · <b>Map</b> MAP · <b>Pause</b> ❚❚ · <b>Radio</b> RADIO · <b>Horn</b> HORN (gaadi mein)</div>
+      </div>
+
+      <button id="btnPlay" type="button">CLICK TO PLAY · खेलना शुरू करो ▶</button>
+      <div class="note">Low-poly, shadows off, 30 FPS target. Abhi ek hatchback, ek sedan aur do drivable auto-rickshaw, pedestrians, traffic, unarmed combat, ek pistol (8 rounds), police wanted system, missions "Do Parchiyan" → "Union Office" → "Warehouse Lane" → "Sai Apartments" → "Nayapur Bank" → "Hotel Surya" → "Dock Warehouse" → "Nayapur Police Post", city map, day-night cycle, barish, pause/save menu, gaadi damage aur radio stations hain; aur hathiyaar, dukaanein aur baaki missions abhi nahi.</div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
